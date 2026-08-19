@@ -1,0 +1,313 @@
+:root {
+  color-scheme: light
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, .38);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, .08);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .18s, transform .18s
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, .16);
+  transform: translateY(-1px)
+}
+
+.theme-toggle .moon-icon {
+  display: none
+}
+
+.page-loader {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background: #f4f8fb;
+  color: #0b3158;
+  text-align: center;
+  transition: opacity .45s, visibility .45s
+}
+
+.page-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none
+}
+
+.loader-emblem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 82px;
+  height: 82px;
+  margin-bottom: 18px;
+  border: 1px solid #afc5d7;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 16px 45px rgba(11, 49, 88, .16)
+}
+
+.loader-emblem span {
+  position: relative;
+  z-index: 2;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .08em
+}
+
+.loader-emblem i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #14906a;
+  animation: loader-orbit 1.4s ease-in-out infinite
+}
+
+.loader-emblem i:nth-child(2) {
+  transform: translate(-28px, -28px)
+}
+
+.loader-emblem i:nth-child(3) {
+  animation-delay: .2s;
+  transform: translate(28px, -28px)
+}
+
+.loader-emblem i:nth-child(4) {
+  animation-delay: .4s;
+  transform: translate(0, 34px)
+}
+
+.page-loader>strong {
+  font-size: 17px
+}
+
+.page-loader>p {
+  margin: 5px 0 16px;
+  color: #657789;
+  font-size: 11px
+}
+
+.loader-progress {
+  width: 210px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #dce7ee
+}
+
+.loader-progress span {
+  display: block;
+  width: 45%;
+  height: 100%;
+  border-radius: inherit;
+  background: #1261a0;
+  animation: loader-progress 1.1s ease-in-out infinite
+}
+
+body:before {
+  content: "";
+  position: fixed;
+  z-index: -2;
+  inset: 70px 0 0;
+  background: url('../assets/centro-administrativo-divinopolis.jpg') center top/cover no-repeat;
+  opacity: .12;
+  filter: saturate(.72)
+}
+
+body:after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 70px 0 0;
+  background: radial-gradient(circle at 8% 24%, rgba(20, 144, 106, .10), transparent 22%), radial-gradient(circle at 92% 38%, rgba(18, 97, 160, .12), transparent 25%), linear-gradient(rgba(246, 248, 250, .70), rgba(246, 248, 250, .93))
+}
+
+.consultation,
+.metrics,
+.dash-card {
+  backdrop-filter: blur(2px)
+}
+
+html[data-theme=dark] {
+  color-scheme: dark;
+  --blue-900: #d9eafa;
+  --blue-800: #a9cdec;
+  --blue-700: #66aee4;
+  --blue-100: #183b55;
+  --blue-50: #112c40;
+  --green: #55c597;
+  --ink: #e8eef4;
+  --muted: #a8b6c4;
+  --line: #34495b;
+  --surface: #152535;
+  --bg: #0d1924;
+  --focus: #ffc84a
+}
+
+html[data-theme=dark] body {
+  background: var(--bg)
+}
+
+html[data-theme=dark] body:before {
+  opacity: .17;
+  filter: saturate(.6) brightness(.52)
+}
+
+html[data-theme=dark] body:after {
+  background: radial-gradient(circle at 8% 24%, rgba(26, 139, 105, .14), transparent 24%), radial-gradient(circle at 92% 38%, rgba(44, 122, 181, .15), transparent 28%), linear-gradient(rgba(13, 25, 36, .75), rgba(13, 25, 36, .95))
+}
+
+html[data-theme=dark] .sun-icon {
+  display: none
+}
+
+html[data-theme=dark] .moon-icon {
+  display: inline
+}
+
+.moon-icon {
+  display: none
+}
+
+html[data-theme=dark] .consultation,
+html[data-theme=dark] .metrics,
+html[data-theme=dark] .dash-card,
+html[data-theme=dark] .update,
+html[data-theme=dark] .drawer,
+html[data-theme=dark] .filter-sheet,
+html[data-theme=dark] .panel-header,
+html[data-theme=dark] .sheet-actions,
+html[data-theme=dark] .record-card,
+html[data-theme=dark] select,
+html[data-theme=dark] input,
+html[data-theme=dark] .page-button,
+html[data-theme=dark] .icon-button {
+  background: #152535;
+  color: var(--ink)
+}
+
+html[data-theme=dark] .dashboard {
+  background: linear-gradient(180deg, rgba(19, 40, 57, .96), rgba(13, 29, 42, .97));
+  border-color: #34495b
+}
+
+html[data-theme=dark] th {
+  background: #1b3042;
+  color: #b8c7d4
+}
+
+html[data-theme=dark] tbody tr:hover,
+html[data-theme=dark] .person-row:hover {
+  background: #193247
+}
+
+html[data-theme=dark] .bar-track,
+html[data-theme=dark] .skeleton-list div {
+  background: #263c4d
+}
+
+html[data-theme=dark] .donut:after {
+  background: #152535
+}
+
+html[data-theme=dark] .detail-value {
+  background: #17392f
+}
+
+html[data-theme=dark] .empty-state {
+  background: #122230
+}
+
+html[data-theme=dark] .page-loader {
+  background: #0d1924;
+  color: #e7f1f8
+}
+
+html[data-theme=dark] .loader-emblem {
+  background: #152535;
+  border-color: #38546b
+}
+
+html[data-theme=dark] .page-loader>p {
+  color: #a8b6c4
+}
+
+@keyframes loader-orbit {
+
+  0%,
+  100% {
+    opacity: .3;
+    scale: .7
+  }
+
+  50% {
+    opacity: 1;
+    scale: 1.25
+  }
+}
+
+@keyframes loader-progress {
+  0% {
+    transform: translateX(-110%)
+  }
+
+  100% {
+    transform: translateX(245%)
+  }
+}
+
+@media(max-width:640px) {
+  .header-actions {
+    gap: 6px
+  }
+
+  .theme-toggle {
+    width: 42px;
+    padding: 0;
+    justify-content: center
+  }
+
+  .theme-label {
+    display: none
+  }
+
+  body:before,
+  body:after {
+    inset: 60px 0 0;
+    background-position: 58% top
+  }
+
+  .page-loader {
+    padding: 24px
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  .page-loader,
+  .loader-emblem i,
+  .loader-progress span,
+  .theme-toggle {
+    animation: none;
+    transition: none
+  }
+}

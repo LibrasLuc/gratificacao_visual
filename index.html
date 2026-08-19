@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Consulta pública de servidores comissionados e funções gratificadas.">
+  <title>Portal de Servidores | Prefeitura Municipal</title>
+  <script>try{const t=localStorage.getItem('portal-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/dashboard-enhanced.css">
+  <link rel="stylesheet" href="css/mobile-fit.css">
+  <link rel="stylesheet" href="css/layout-fix.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/glass-fix.css">
+  <link rel="stylesheet" href="css/contrast-fix.css">
+  <link rel="stylesheet" href="css/table-dark.css">
+  <link rel="stylesheet" href="css/dashboard-actions.css">
+</head>
+<body>
+  <div class="page-loader" id="page-loader" role="status" aria-live="polite"><div class="loader-emblem"><span>PMD</span><i></i><i></i><i></i></div><strong>Portal da Transparência</strong><p>Organizando os dados públicos para você</p><div class="loader-progress"><span></span></div></div>
+  <button class="theme-toggle floating-theme" id="theme-toggle" type="button" aria-label="Ativar tema escuro" aria-pressed="false"><span class="sun-icon" aria-hidden="true">☀</span><span class="moon-icon" aria-hidden="true">☾</span><span class="theme-label">Tema escuro</span></button>
+
+  <main>
+    <div class="container">
+      
+
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Transparência</p>
+          <h1 id="page-title">Painel de Servidores Comissionados e Gratificados</h1>
+          <p class="intro-copy">Consulte informações sobre cargos comissionados, funções gratificadas e respectivas lotações.</p>
+        </div>
+        <p class="update"><span class="status-dot" aria-hidden="true"></span>Dados atualizados em <strong>18/08/2026</strong></p>
+      </section>
+
+      <section class="metrics" aria-label="Resumo dos dados">
+        <div class="metric"><strong id="metric-records">0</strong><span>Registros</span></div>
+        <div class="metric"><strong id="metric-departments">0</strong><span>Secretarias</span></div>
+        <div class="metric"><strong id="metric-commissioned">0</strong><span>Comissionados</span></div>
+        <div class="metric"><strong id="metric-gratified">0</strong><span>Gratificados</span></div>
+      </section>
+
+      <section class="dashboard" aria-labelledby="dashboard-title">
+        <div class="dashboard-heading">
+          <div><p class="eyebrow">Visão geral interativa</p><h2 id="dashboard-title">Panorama dos dados</h2></div>
+          <div class="dashboard-heading-actions"><p>Selecione uma barra para filtrar os registros</p><button class="dashboard-clear-top" id="dashboard-clear-top" type="button">Limpar filtros ativados</button></div>
+        </div>
+        <div class="dashboard-grid">
+          <article class="dash-card value-card">
+            <span>Total mensal</span><strong id="dash-total-value">R$ 0,00</strong>
+            <div class="value-row"><span>Valor médio <b id="dash-average">R$ 0,00</b></span><span>Maior valor <b id="dash-maximum">R$ 0,00</b></span></div>
+          </article>
+          <article class="dash-card category-card">
+            <div class="card-title"><div><h3>Distribuição por vínculo</h3><p id="category-subtitle">Todos os registros</p></div></div>
+            <div id="category-chart" class="donut-layout"></div>
+          </article>
+          <article class="dash-card sector-card">
+            <div class="card-title"><div><h3>Participação por setor</h3><p>Distribuição das principais secretarias</p></div></div>
+            <div id="sector-chart" class="donut-layout sector-donut-layout"></div>
+          </article>
+          <article class="dash-card event-card">
+            <div class="card-title"><div><h3>Eventos mais frequentes</h3><p>Selecione um evento para detalhar</p></div></div>
+            <div id="event-chart" class="bar-chart event-chart"></div>
+          </article>
+          <article class="dash-card people-card">
+            <div class="card-title"><div><h3 id="people-ranking-title">Totais por servidor</h3><p id="people-ranking-context">Todos os setores</p></div><button id="reset-dashboard" type="button" hidden>Restaurar itens</button></div>
+            <div class="people-table" id="people-ranking"></div>
+            <div class="ranking-actions">
+              <button class="ranking-toggle" id="ranking-less" type="button" hidden>Diminuir</button>
+              <button class="ranking-toggle" id="ranking-more" type="button" hidden>Ver mais</button>
+            </div>
+          </article>
+        </div>
+        <p id="dashboard-live" class="sr-only" aria-live="polite"></p>
+      </section>
+
+      <section class="consultation" id="consulta" aria-labelledby="consultation-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">Consulta pública</p><h2 id="consultation-title">Consulte os registros</h2></div>
+          <p>Use a busca ou combine filtros para localizar uma pessoa.</p>
+        </div>
+
+        <div class="search-row">
+          <label class="search-box" for="search-input">
+            <span class="sr-only">Buscar por nome, cargo ou matrícula</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+            <input id="search-input" type="search" autocomplete="off" placeholder="Buscar por nome, cargo ou matrícula">
+          </label>
+          <button class="filter-trigger" id="filter-trigger" type="button" aria-controls="filter-sheet" aria-expanded="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>
+            Filtros <span id="mobile-filter-count" class="count-badge" hidden>0</span>
+          </button>
+        </div>
+
+        <div class="filters desktop-filters" aria-label="Filtros da consulta">
+          <label>Secretaria / Setor<select id="department-filter"></select></label>
+          <label>Categoria / Vínculo<select id="category-filter"></select></label>
+          <label>Cargo<select id="role-filter"></select></label>
+          <label>Evento<select id="event-filter"></select></label>
+        </div>
+
+        <div class="active-filter-row">
+          <div id="chips" class="chips" aria-label="Filtros ativos"></div>
+          <button class="clear-button" id="clear-filters" type="button" hidden>Limpar filtros</button>
+        </div>
+
+        <div class="results-toolbar">
+          <p id="result-count" aria-live="polite"><strong>0</strong> resultados encontrados</p>
+          <label class="sort-control">Ordenar por:<select id="sort-select">
+            <option value="name-asc">Nome A–Z</option><option value="name-desc">Nome Z–A</option>
+            <option value="value-desc">Maior valor</option><option value="value-asc">Menor valor</option>
+          </select></label>
+        </div>
+
+        <div id="loading-state" class="skeleton-list" aria-label="Carregando registros">
+          <div></div><div></div><div></div>
+        </div>
+        <div id="desktop-results" class="table-wrap" hidden>
+          <table><caption class="sr-only">Lista de servidores comissionados e gratificados</caption>
+            <thead><tr><th>Nome</th><th>Vínculo</th><th>Cargo</th><th>Secretaria</th><th>Evento</th><th class="numeric">Valor</th><th><span class="sr-only">Ações</span></th></tr></thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+        <div id="mobile-results" class="card-list" hidden></div>
+        <div id="empty-state" class="empty-state" hidden>
+          <span aria-hidden="true">⌕</span><h3>Nenhum registro encontrado</h3>
+          <p>Não encontramos registros correspondentes à busca ou aos filtros selecionados.</p>
+          <button class="button secondary" id="empty-clear" type="button">Limpar filtros</button>
+        </div>
+
+        <div id="pagination-wrap" class="pagination-wrap" hidden>
+          <p id="range-label"></p><nav class="pagination" id="pagination" aria-label="Paginação dos resultados"></nav>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="acessibilidade"><div class="container footer-inner">
+    <div><strong>Prefeitura Municipal</strong><p>Portal da Transparência · Dados públicos para consulta.</p></div>
+    <nav aria-label="Links do rodapé"><a href="#">Transparência</a><a href="#">Acessibilidade</a><a href="#">Privacidade</a><a href="#">Contato</a></nav>
+  </div></footer>
+
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="detail-drawer" aria-labelledby="detail-title" aria-modal="true" role="dialog" hidden>
+    <div class="panel-header"><div><p class="eyebrow">Detalhes do registro</p><h2 id="detail-title"></h2></div><button class="icon-button" id="close-detail" type="button" aria-label="Fechar detalhes">×</button></div>
+    <div id="detail-content" class="detail-content"></div>
+  </aside>
+
+  <aside class="filter-sheet" id="filter-sheet" aria-labelledby="filter-title" aria-modal="true" role="dialog" hidden>
+    <div class="panel-header"><h2 id="filter-title">Filtros e ordenação</h2><button class="icon-button" id="close-filters" type="button" aria-label="Fechar filtros">×</button></div>
+    <div class="sheet-content">
+      <label>Secretaria / Setor<select id="mobile-department-filter"></select></label>
+      <label>Categoria / Vínculo<select id="mobile-category-filter"></select></label>
+      <label>Cargo<select id="mobile-role-filter"></select></label>
+      <label>Evento<select id="mobile-event-filter"></select></label>
+      <label>Ordenar por<select id="mobile-sort-select"></select></label>
+    </div>
+    <div class="sheet-actions"><button class="button secondary" id="mobile-clear" type="button">Limpar</button><button class="button primary" id="apply-filters" type="button">Aplicar filtros</button></div>
+  </aside>
+  <script src="js/data.js"></script>
+  <script src="js/app-real.js"></script>
+  <script src="js/theme.js"></script>
+</body>
+</html>
+
+

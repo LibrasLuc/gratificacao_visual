@@ -1,0 +1,5 @@
+@media(min-width:1051px) {
+  .people-card {
+    grid-row: 3
+  }
+}

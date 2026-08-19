@@ -1,0 +1,34 @@
+.gratification-chart .bar-item {
+  grid-template-columns: minmax(150px, 1.2fr) 1fr 92px;
+  min-height: 34px
+}
+
+.gratification-chart .bar-label {
+  font-size: 10px
+}
+
+.gratification-chart .bar-value {
+  color: #126b4b;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap
+}
+
+.gratification-item:hover {
+  border-radius: 6px;
+  background: var(--blue-50)
+}
+
+@media(max-width:640px) {
+  .gratification-chart .bar-item {
+    grid-template-columns: minmax(105px, 1fr) .7fr 78px
+  }
+
+  .gratification-chart .bar-label {
+    font-size: 9px
+  }
+
+  .gratification-chart .bar-value {
+    font-size: 9px
+  }
+}

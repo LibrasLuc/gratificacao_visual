@@ -1,0 +1,43 @@
+@media(max-width:640px) {
+  .dashboard-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+    margin-right: 0 !important;
+    padding-right: 0 !important;
+    overflow: visible !important
+  }
+
+  .dashboard-grid .dash-card {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    flex: none !important
+  }
+
+  .dashboard-grid .sector-card,
+  .dashboard-grid .people-card {
+    max-height: none !important
+  }
+
+  .sector-legend {
+    max-height: none !important;
+    overflow: visible !important
+  }
+
+  .dashboard:after {
+    display: none !important
+  }
+
+  .people-table {
+    display: block
+  }
+
+  .person-row {
+    width: 100%
+  }
+}

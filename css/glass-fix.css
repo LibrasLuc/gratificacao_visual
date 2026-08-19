@@ -1,0 +1,26 @@
+.drawer,
+.filter-sheet {
+  position: fixed !important;
+  z-index: 30 !important
+}
+
+.overlay {
+  position: fixed !important;
+  z-index: 20 !important
+}
+
+.page-loader {
+  position: fixed !important;
+  z-index: 9999 !important
+}
+
+.floating-theme {
+  top: 84px
+}
+
+@media(max-width:640px) {
+  .floating-theme {
+    top: auto;
+    bottom: 16px
+  }
+}

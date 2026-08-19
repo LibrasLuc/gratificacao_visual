@@ -1,0 +1,70 @@
+html[data-theme="dark"] .table-wrap {
+  background: rgba(12, 29, 43, .88) !important;
+  border-color: #40586b !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .2)
+}
+
+html[data-theme="dark"] table {
+  background: transparent !important;
+  color: #eaf2f8
+}
+
+html[data-theme="dark"] thead,
+html[data-theme="dark"] thead tr,
+html[data-theme="dark"] th {
+  background: #20384c !important;
+  color: #c9d8e4 !important;
+  border-color: #486176 !important
+}
+
+html[data-theme="dark"] tbody tr {
+  background: rgba(18, 39, 55, .94) !important;
+  color: #e8f0f6 !important
+}
+
+html[data-theme="dark"] tbody tr:nth-child(even) {
+  background: rgba(23, 47, 65, .94) !important
+}
+
+html[data-theme="dark"] tbody tr:hover {
+  background: #244d68 !important;
+  box-shadow: inset 3px 0 #66aee4
+}
+
+html[data-theme="dark"] tbody td {
+  background: transparent !important;
+  border-color: #3c566a !important;
+  color: #e2ebf2 !important
+}
+
+html[data-theme="dark"] .name-cell strong {
+  color: #f5f9fc !important
+}
+
+html[data-theme="dark"] .name-cell span {
+  color: #9fb4c5 !important
+}
+
+html[data-theme="dark"] td.numeric,
+html[data-theme="dark"] td.numeric strong {
+  color: #75d5aa !important
+}
+
+html[data-theme="dark"] .detail-link {
+  color: #75c5f3 !important;
+  text-decoration-color: rgba(117, 197, 243, .5)
+}
+
+html[data-theme="dark"] .detail-link:hover {
+  color: #a9ddfa !important
+}
+
+html[data-theme="dark"] .sort-control {
+  color: #c0cfda
+}
+
+html[data-theme="dark"] .sort-control select {
+  background: #172e40 !important;
+  border-color: #4b667b !important;
+  color: #edf5fa !important
+}
